@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+vybe.sqlite
+vybe.sqlite-shm
+vybe.sqlite-wal
+.vercel/

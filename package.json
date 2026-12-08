@@ -1,0 +1,22 @@
+{
+  "name": "vybe-music-app",
+  "version": "1.3.0",
+  "private": true,
+  "description": "VYBE mood-aware music organiser with persistent Neon PostgreSQL library and official YouTube player",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/youtube.js && node --check src/db.js && node --check src/validators.js && node --check public/app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.16.3"
+  }
+}
+cd /d "E:\T.Y project\VYBE-Vercel-Ready"

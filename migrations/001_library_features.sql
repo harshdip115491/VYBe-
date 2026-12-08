@@ -1,0 +1,26 @@
+-- VYBE Phase 1 additive migration. Safe to run repeatedly.
+BEGIN;
+ALTER TABLE playlists ADD COLUMN IF NOT EXISTS description TEXT NOT NULL DEFAULT '';
+ALTER TABLE playlists ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE tracks ADD COLUMN IF NOT EXISTS provider TEXT NOT NULL DEFAULT 'youtube';
+ALTER TABLE tracks ADD COLUMN IF NOT EXISTS provider_url TEXT;
+CREATE TABLE IF NOT EXISTS favorites (
+  id BIGSERIAL PRIMARY KEY,
+  provider TEXT NOT NULL DEFAULT 'youtube',
+  provider_track_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  artist TEXT NOT NULL DEFAULT '',
+  thumbnail TEXT NOT NULL DEFAULT '',
+  track_url TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(provider, provider_track_id)
+);
+CREATE INDEX IF NOT EXISTS idx_favorites_created_at ON favorites(created_at DESC);
+CREATE TABLE IF NOT EXISTS saved_provider_links (
+  id BIGSERIAL PRIMARY KEY,
+  provider TEXT NOT NULL,
+  url TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+COMMIT;
